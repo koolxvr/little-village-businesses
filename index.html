@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Does It Take for Small Businesses to Survive on 26th Street?</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f3ed;
+      --card: #fffcf7;
+      --ink: #252f2b;
+      --muted: #535c56;
+      --cover: #203a3b;
+      --cover-text: #edf1e9;
+      --clay: #8e4031;
+      --sand: #e8c89a;
+      --line: #d4ccc0;
+      --photo: #e2d9ca;
+      --wash: #e9eeea;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --gutter: clamp(18px, 4vw, 56px);
+      --gap: clamp(20px, 3vw, 36px);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding: clamp(24px, 4vw, 60px) var(--gutter) 18px;
+    }
+
+    .hero-copy {
+      grid-area: 1 / 1 / 2 / 7;
+      z-index: 1;
+      padding: clamp(24px, 3.6vw, 52px);
+      background: var(--cover);
+      color: var(--cover-text);
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      color: var(--sand);
+      font: 700 .75rem/1.4 var(--sans);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 19ch;
+      margin: 0 0 20px;
+      font: 600 clamp(2.125rem, 4.45vw, 4.375rem)/1.02 var(--serif);
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+
+    .deck {
+      max-width: 42ch;
+      margin: 0 0 20px;
+      color: var(--cover-text);
+      font: clamp(1rem, 1.6vw, 1.2rem)/1.55 var(--sans);
+    }
+
+    .byline {
+      margin: 0;
+      color: var(--sand);
+      font: 650 .8125rem/1.5 var(--sans);
+    }
+
+    .hero-photo {
+      grid-area: 1 / 6 / 2 / -1;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .hero-photo img,
+    .card-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      background: var(--photo);
+    }
+
+    .hero-photo img {
+      aspect-ratio: 5 / 4;
+      object-position: 60% 42%;
+    }
+
+    .hero-photo figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font: .75rem/1.5 var(--sans);
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: clamp(24px, 4vw, 52px) auto clamp(44px, 7vw, 88px);
+      padding-inline: var(--gutter);
+    }
+
+    .intro p {
+      margin: 0;
+      font: clamp(1.125rem, 2vw, 1.375rem)/1.65 var(--serif);
+    }
+
+    .report-section {
+      width: min(1180px, calc(100% - 2 * var(--gutter)));
+      margin: 0 auto clamp(52px, 8vw, 96px);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .52fr);
+      align-items: end;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+      padding-top: 16px;
+      border-top: 2px solid var(--cover);
+    }
+
+    .section-head h2,
+    .big-picture h2 {
+      margin: 0;
+      font: 600 clamp(1.875rem, 3.65vw, 3rem)/1.06 var(--serif);
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .section-head p,
+    .card-subhead {
+      color: var(--muted);
+      font: .9375rem/1.55 var(--sans);
+    }
+
+    .section-head p {
+      max-width: 38ch;
+      justify-self: end;
+      margin: 0;
+    }
+
+    .featured-businesses,
+    .business-grid {
+      display: grid;
+      gap: var(--gap);
+      align-items: start;
+    }
+
+    .featured-businesses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .business-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      min-width: 0;
+      border-top: 2px solid var(--line);
+    }
+
+    .featured-businesses .card {
+      background: var(--card);
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    .card:has(details[open]) { border-top-color: var(--clay); }
+
+    .card-image {
+      aspect-ratio: 16 / 10;
+      object-position: var(--focus, center);
+    }
+
+    .featured-businesses .card-body { padding: clamp(18px, 2.5vw, 30px); }
+    .business-grid .card-body { padding: 16px 0 8px; }
+
+    .business-type {
+      margin: 0 0 9px;
+      color: var(--clay);
+      font: 750 .6875rem/1.4 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 0;
+      font: 600 clamp(1.375rem, 2vw, 1.75rem)/1.12 var(--serif);
+      letter-spacing: -.02em;
+    }
+
+    .address {
+      margin: 5px 0 14px;
+      color: var(--muted);
+      font: .8125rem/1.45 var(--sans);
+    }
+
+    .takeaway {
+      margin: 0 0 9px;
+      font: 700 clamp(1.125rem, 1.55vw, 1.375rem)/1.24 var(--serif);
+    }
+
+    .card-subhead { margin: 0 0 14px; }
+
+    .story-details summary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 10px;
+      padding: 0 13px;
+      border: 1px solid #aab8ae;
+      color: var(--cover);
+      font: 700 .8125rem/1.4 var(--sans);
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .story-details summary::-webkit-details-marker { display: none; }
+    .story-details summary:hover { background: var(--wash); }
+    .story-details summary:focus-visible {
+      outline: 2px solid var(--cover);
+      outline-offset: 3px;
+    }
+
+    .story-details[open] summary {
+      border-color: var(--cover);
+      background: var(--cover);
+      color: var(--cover-text);
+    }
+
+    .when-open,
+    .story-details[open] .when-closed { display: none; }
+
+    .story-details[open] .when-open { display: inline; }
+
+    .more {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .quote {
+      margin: 0 0 20px;
+      padding-left: 14px;
+      border-left: 2px solid var(--clay);
+      font: italic 1.125rem/1.45 var(--serif);
+    }
+
+    .source {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font: 700 .75rem/1.4 var(--sans);
+    }
+
+    .info-block { margin-bottom: 16px; }
+    .info-block:last-child { margin-bottom: 0; }
+    .info-block p { margin: 0; font: 1rem/1.55 var(--serif); }
+
+    .label {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font: 700 .8125rem/1.4 var(--sans);
+    }
+
+    .big-picture {
+      padding: clamp(40px, 7vw, 84px) var(--gutter);
+      border-top: 4px solid var(--sand);
+      background: var(--cover);
+      color: var(--cover-text);
+    }
+
+    .big-picture-inner {
+      display: grid;
+      grid-template-columns: minmax(0, .42fr) minmax(0, 1fr);
+      gap: var(--gap);
+      max-width: 940px;
+      margin-inline: auto;
+    }
+
+    .big-picture p {
+      max-width: 62ch;
+      margin: 0;
+      font: clamp(1.125rem, 2vw, 1.375rem)/1.6 var(--serif);
+    }
+
+    footer {
+      max-width: calc(1180px + 2 * var(--gutter));
+      margin-inline: auto;
+      padding: 24px var(--gutter) 40px;
+      color: var(--muted);
+      font: .75rem/1.55 var(--sans);
+    }
+
+    @media (max-width: 980px) {
+      .business-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero-copy, .hero-photo { grid-area: auto; }
+      .hero-photo img { aspect-ratio: 16 / 10; }
+    }
+
+    @media (max-width: 760px) {
+      .hero { padding-top: var(--gutter); }
+      .hero-copy { padding: clamp(19px, 5vw, 24px); }
+      h1 { font-size: clamp(2rem, 8vw, 3.25rem); }
+
+      .section-head,
+      .big-picture-inner,
+      .featured-businesses,
+      .business-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-head { margin-bottom: 18px; }
+      .section-head p { max-width: 52ch; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Little Village · 26th Street</p>
+      <h1>What Does It Take for Small Businesses to Survive on 26th Street?</h1>
+      <p class="deck">Along Little Village’s main commercial corridor, survival looks different from one storefront to the next.</p>
+      <p class="byline">By Wenyu (Xavier) Song</p>
+    </div>
+    <figure class="hero-photo">
+      <img src="images/hero.jpg" alt="The Little Village arch over West 26th Street in Chicago">
+      <figcaption>West 26th Street in Little Village.</figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p>Restaurants, formalwear shops, bakeries, cultural spaces and neighborhood retailers depend on different customers, different purchases and different rhythms. These business cards let readers explore how businesses along and around 26th Street respond to changing spending, seasons, operating costs and customer habits.</p>
+    </div>
+
+    <section class="report-section" aria-labelledby="businesses">
+      <header class="section-head">
+        <h2 id="businesses">Different pressures, different decisions</h2>
+        <p>Four businesses show how spending, seasons and operating costs shape different choices.</p>
+      </header>
+
+      <div class="featured-businesses">
+        <article class="card">
+          <img class="card-image" src="images/alborada-quince.jpg" alt="Quinceañera dresses displayed inside Alborada Quince" style="--focus: 58% 46%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Quinceañera formalwear</p>
+            <h3>Alborada Quince</h3>
+            <p class="address">3434 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">When families get cautious, a $1,600 dress becomes easier to postpone.</p>
+            <p class="card-subhead">More customers are asking for dresses under $1,000, putting pressure on a business built around large purchases.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“They definitely come to check out prices first.”<span class="source">Alex Bueno</span></blockquote>
+                <div class="info-block">
+                  <div class="label">What customers changed</div>
+                  <p>Bueno said some customers call before traveling to Little Village to ask whether immigration enforcement activity is happening nearby.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">When plans fall apart</div>
+                  <p>Some families who had already placed deposits later canceled celebrations after a relative was detained.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why the decision takes time</div>
+                  <p>Bueno compared buying a quinceañera dress to buying a car: families may delay, scale back or spend more time comparing prices when money or circumstances feel uncertain.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why traffic is not enough</div>
+                  <p>A crowded commercial corridor does not guarantee recovery for a business that depends on customers feeling secure enough to make a major discretionary purchase.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/el-nopal-bakery.jpg" alt="Bread displayed inside El Nopal Bakery" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Neighborhood bakery</p>
+            <h3>El Nopal Bakery</h3>
+            <p class="address">3648 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">Winter changes what customers want — so the bakery changes with them.</p>
+            <p class="card-subhead">Warm months bring more cake orders; cold weather shifts demand toward coffee and fresh bread.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“When the time is cold, the people are coming more for coffee, for hot coffees and hot bread.”<span class="source">Efren Hernandez Modesto</span></blockquote>
+                <div class="info-block">
+                  <div class="label">What changes with the weather</div>
+                  <p>Summer brings more cake orders for birthdays, weddings and quinceañeras. As temperatures fall, demand moves toward hot coffee, fresh bread and bolillos.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What the holidays add</div>
+                  <p>Family gatherings add another seasonal product: hojarascas, crumbly cinnamon-and-sugar cookies.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">How the bakery responds</div>
+                  <p>The bakery does not need every product to sell the same way all year. It survives by letting the season change what customers come in for.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/la-jalicience.jpg" alt="Storefront of La Jalicience on West 26th Street" style="--focus: 50% 44%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Retail store</p>
+            <h3>La Jalicience</h3>
+            <p class="address">3239 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">An old light can wait. Payroll and inventory cannot.</p>
+            <p class="card-subhead">Repairs compete with the expenses that keep the store running: inventory, utilities and payroll.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“I have inventory to buy, utilities to pay and employees to take care of.”<span class="source">Maria C. Rodriguez</span></blockquote>
+                <div class="info-block">
+                  <div class="label">What could be improved</div>
+                  <p>Rodriguez pointed to dim lights, aging wooden shelves and glass display cases. She knows what she would improve, but not every old fixture is an urgent problem.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why some repairs can wait</div>
+                  <p>Every repair competes with inventory, utilities and payroll. If something is still doing its job, the business may keep using it instead of tying up cash in a replacement.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Where assistance helps</div>
+                  <p>A reimbursement could make a larger improvement easier to consider, but Rodriguez still separates what she wants to fix from what she has to fix.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/te-qu.jpg" alt="Storefront of TE-QU Cultural Hub on West 26th Street" style="--focus: 48% 44%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Cultural and creative space</p>
+            <h3>TE-QU Cultural Hub</h3>
+            <p class="address">3126 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">A 90% reimbursement still does not solve a cash problem today.</p>
+            <p class="card-subhead">Construction money cannot also pay artists, fund programming, market events or cover staff.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“Ninety percent sounds amazing. But 90 percent later and zero dollars today are two different things.”<span class="source">Daniel M. Silva</span></blockquote>
+                <div class="info-block">
+                  <div class="label">Why reimbursement is not enough</div>
+                  <p>SBIF reimburses eligible work after the business finances the project. That makes the timing of the money as important as the reimbursement rate.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What that money could support</div>
+                  <p>At TE-QU, construction money can also pay artists, support programming, market events or keep staff working.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">The trade-off</div>
+                  <p>Silva has to compare the long-term value of improving the space with the immediate value of keeping programming and operations funded.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="report-section" aria-labelledby="corridor">
+      <header class="section-head">
+        <h2 id="corridor">Elsewhere along the corridor</h2>
+        <p>Nine more businesses show how those pressures play out from storefront to storefront.</p>
+      </header>
+
+      <div class="business-grid">
+        <article class="card">
+          <img class="card-image" src="images/nuevo-leon.jpg" alt="Exterior of Nuevo Leon Restaurant on West 26th Street in Little Village" style="--focus: 50% 45%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Family-owned restaurant</p>
+            <h3>Nuevo Leon Restaurant</h3>
+            <p class="address">3657 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">Nearly 50 years in, the food stays familiar even as the business changes around it.</p>
+            <p class="card-subhead">Delivery apps and faster service are changing the operation, but longtime customers still expect the same food.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“The food has to still taste like Nuevo Leon.”<span class="source">Laura Gutierrez</span></blockquote>
+                <div class="info-block">
+                  <div class="label">A gradual handoff</div>
+                  <p>Gutierrez said there was no formal handoff from her father. Employees and vendors gradually began bringing decisions to her, and she realized the responsibility had shifted.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What changed</div>
+                  <p>She brought more organization into the restaurant and adapted to technology, delivery apps and customers expecting faster service — changes her father never had to manage.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What stays the same</div>
+                  <p>Longtime customers notice small differences. The restaurant can modernize its operation, Gutierrez said, but the food and familiarity still have to feel like Nuevo Leon.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">The pressure now</div>
+                  <p>Recovery is still uneven. A busy Saturday can be followed by a slow Monday or Tuesday, forcing the restaurant to think carefully about staffing and how much food to prepare.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/regalos-lucy.jpg" alt="Storefront of Regalos y Creaciones Lucy on West 26th Street" style="--focus: 50% 32%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Gift and cultural merchandise</p>
+            <h3>Regalos y Creaciones Lucy</h3>
+            <p class="address">3408 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">More people on the street do not automatically mean more sales.</p>
+            <p class="card-subhead">Events bring new visitors inside, but a busy sidewalk does not guarantee a purchase.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“More people doesn’t automatically mean everybody is spending.”<span class="source">María Guadalupe Ortiz</span></blockquote>
+                <div class="info-block">
+                  <div class="label">What brings people in</div>
+                  <p>Xempasúchil brought unfamiliar visitors past the storefront. Flowers and Día de los Muertos displays gave some of them a reason to stop and walk in.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why traffic is not enough</div>
+                  <p>Not every visitor became a customer. Some browsed and left, showing how foot traffic can increase without producing a sale every time.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What still helped</div>
+                  <p>Ortiz said both traffic and sales were stronger than on a typical Sunday, and a first visit can matter for a small business even when the purchase is small or delayed.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/taqueria-los-comales.jpg" alt="Exterior of Taqueria Los Comales on West 26th Street" style="--focus: 50% 42%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Restaurant</p>
+            <h3>Taqueria Los Comales</h3>
+            <p class="address">3141 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">For a restaurant, curiosity can become revenue in the same visit.</p>
+            <p class="card-subhead">A visitor who comes in to look around may also decide to stay for a meal.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“If someone walks in, usually they’re going to order something.”<span class="source">Christina Gonzalez</span></blockquote>
+                <div class="info-block">
+                  <div class="label">Why people come in</div>
+                  <p>During Xempasúchil, some visitors entered to see the restaurant’s ofrenda and then stayed for a meal.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why a meal is easier to sell</div>
+                  <p>A meal is a lower-friction purchase than a dress or other high-cost retail item. Once someone is inside and hungry, the decision can happen quickly.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What the restaurant gains</div>
+                  <p>Events that create curiosity can translate into same-day revenue more directly for a restaurant than for some neighboring stores.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/tonys-fashion.jpg" alt="Exterior of Tony's Fashion on West 26th Street" style="--focus: 50% 34%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Clothing retailer</p>
+            <h3>Tony’s Fashion</h3>
+            <p class="address">3649 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">A busy sidewalk can create interest long before it creates a sale.</p>
+            <p class="card-subhead">Higher-cost purchases take time, so today’s browser may matter more as a future customer.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“If you’re buying food, maybe you decide right away. If you’re buying a dress or something more expensive, you might look today and come back later.”<span class="source">Antonio Rueda</span></blockquote>
+                <div class="info-block">
+                  <div class="label">Why a sale can take time</div>
+                  <p>A customer can stop, browse and leave without producing revenue that day. A dress requires more thought than a meal or a small gift.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What foot traffic helps with</div>
+                  <p>Busy sidewalks and neighborhood events create exposure and bring potential customers close to the store.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What it cannot solve</div>
+                  <p>It cannot shorten every buying decision. The business still depends on shoppers remembering the store and returning when they are ready to spend.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/bien-perro-cafe.jpg" alt="Interior of Bien Perro Cafe in Little Village" style="--focus: 52% 44%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Neighborhood cafe</p>
+            <h3>Bien Perro Cafe</h3>
+            <p class="address">3331 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">A new cafe is trying to become part of the neighborhood’s routine.</p>
+            <p class="card-subhead">Weekday regulars, weekend families and laptop users are helping the cafe build a routine customer base.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <div class="info-block">
+                  <div class="label">A first winter</div>
+                  <p>At about 10 months old, Bien Perro was entering its first winter without years of seasonal patterns to rely on.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What is already working</div>
+                  <p>The cafe has begun building different groups of regulars: weekday visitors, weekend families and customers who bring laptops and stay.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why winter may help</div>
+                  <p>Cold weather gives people another reason to come inside for coffee and remain in the space instead of moving quickly through the neighborhood.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/la-casa-de-samuel.jpg" alt="Exterior of La Casa De Samuel restaurant on West Cermak Road" style="--focus: 50% 34%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Family restaurant</p>
+            <h3>La Casa De Samuel</h3>
+            <p class="address">2834 W. Cermak Rd., Chicago, IL 60623</p>
+            <p class="takeaway">Cold weather can bring family celebrations back inside.</p>
+            <p class="card-subhead">When celebrations move indoors, longtime family relationships can turn cold weather into an advantage.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“They are like family for me.”<span class="source">Arturo Linares</span></blockquote>
+                <div class="info-block">
+                  <div class="label">Why winter helps</div>
+                  <p>Summer can be slower because families host parties and gatherings in their yards or homes. Once temperatures fall, more of those celebrations move indoors.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why indoor gatherings matter</div>
+                  <p>Linares said he looks forward to colder months because indoor birthdays and family gatherings have become part of the restaurant’s identity.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why longtime customers matter</div>
+                  <p>Some families have returned for years. Linares has watched grandparents who once came with their children return with grandchildren.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/la-moda.jpg" alt="Interior of La Moda Fashions and Shoes Western Wear" style="--focus: 50% 48%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Fashion and western wear</p>
+            <h3>La Moda Fashions &amp; Shoes Western Wear</h3>
+            <p class="address">3204 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">The next improvement has to be worth the debt it may take to pay for it.</p>
+            <p class="card-subhead">After paying for a new location, the next upgrade depends on how much borrowing the business can carry.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“If I have to borrow too much money and wait too long to get reimbursed, I would probably just keep doing things little by little.”<span class="source">Gustavo Valadez</span></blockquote>
+                <div class="info-block">
+                  <div class="label">What customers changed</div>
+                  <p>Valadez said preparing the new location already required spending on the space itself as well as inventory.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">How much debt is worth it</div>
+                  <p>A reimbursement program can lower the final cost of improvements, but the business still has to decide how much debt or upfront spending it is willing to carry first.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why they are moving slowly</div>
+                  <p>Valadez said he may keep improving the business gradually instead of taking on too much borrowing at once: fix something when it breaks, then move to the next need.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/reynas-boutique.jpg" alt="Interior of Reyna's Boutique" style="--focus: 50% 47%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Women’s clothing boutique</p>
+            <h3>Reyna’s Boutique</h3>
+            <p class="address">3221 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">A tenant has to think twice before paying to improve someone else’s building.</p>
+            <p class="card-subhead">For a tenant, permanent upgrades depend on the landlord, the lease and how long the business expects to stay.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“If I’m paying for windows or something in the building, I want to know what the landlord is contributing and what happens if I’m not here five years from now.”<span class="source">Maria Reyna Santiago Carreno</span></blockquote>
+                <div class="info-block">
+                  <div class="label">Why tenancy changes the math</div>
+                  <p>A permanent improvement can outlast the business’s lease. That makes a tenant think differently about spending on windows or other parts of the building.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">Why paperwork gets pushed aside</div>
+                  <p>Carreno said running the store often pushes applications and forms to the end of the day, when another round of paperwork is the last thing she wants to do.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What has to line up</div>
+                  <p>Access to assistance depends not only on whether a program exists, but on whether the landlord, financing and time required make the project practical.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/freedom-tech-wireless.jpg" alt="Interior of Freedom Tech Wireless on West 26th Street" style="--focus: 50% 46%" loading="lazy">
+          <div class="card-body">
+            <p class="business-type">Wireless and electronics retailer</p>
+            <h3>Freedom Tech Wireless</h3>
+            <p class="address">3601 W. 26th St., Chicago, IL 60623</p>
+            <p class="takeaway">Winter slows foot traffic, so the store changes when and how it sells.</p>
+            <p class="card-subhead">Shorter days reduce traffic, while earlier hours and holiday electronics sales help the store adjust.</p>
+            <details class="story-details">
+              <summary><span class="when-closed">Read more <span aria-hidden="true">+</span></span><span class="when-open">Read less <span aria-hidden="true">−</span></span></summary>
+              <div class="more">
+                <blockquote class="quote">“We do see less people in the winter season.”<span class="source">Denise Navarrete</span></blockquote>
+                <div class="info-block">
+                  <div class="label">What winter changes</div>
+                  <p>Navarrete said the slowdown becomes more noticeable as the days get shorter, especially because many customers normally stop in after work.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">How the store adjusts</div>
+                  <p>The business has previously opened and closed about an hour earlier during colder months, matching its schedule more closely to when customers are out.</p>
+                </div>
+                <div class="info-block">
+                  <div class="label">What helps offset the slowdown</div>
+                  <p>Christmas creates a different kind of demand. The store runs holiday sales on electronics such as speakers that customers buy as gifts.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="big-picture" aria-labelledby="big-picture-title">
+      <div class="big-picture-inner">
+        <h2 id="big-picture-title">The Big Picture</h2>
+        <p>There is no single formula for surviving on 26th Street. One business depends on consistency, another on seasonal demand, another on cautious high-cost purchases, and another on deciding which expense can wait. The corridor may look busy from the sidewalk, but each storefront is working through a different set of choices.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Reporting and photography by Wenyu (Xavier) Song. Additional reporting by Daniel Shi and Ciara Thurman.
+  </footer>
+</body>
+</html>
